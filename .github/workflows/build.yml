@@ -25,4 +25,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: OmniOpt-1.8.9
-          path: build/libs/OmniOpt-1.8.9.jar
+          path: build/libs/*.jar
