@@ -1,0 +1,28 @@
+name: Build OmniOpt-1.8.9
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Setup Gradle Wrapper
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '4.4.1'
+      - name: Build Forge 1.8.9 Mod JAR
+        run: gradle --no-daemon clean build
+      - name: Upload OmniOpt-1.8.9.jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniOpt-1.8.9
+          path: build/libs/OmniOpt-1.8.9.jar
