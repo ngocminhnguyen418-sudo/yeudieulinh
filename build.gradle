@@ -24,7 +24,6 @@ minecraft {
     version = "1.8.9-11.15.1.2318"
     runDir = "run"
     mappings = "stable_22"
-    makeObfuscationReflectionHelper = false
 }
 
 repositories {
