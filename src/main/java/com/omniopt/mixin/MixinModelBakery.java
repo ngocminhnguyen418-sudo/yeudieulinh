@@ -4,6 +4,7 @@ import com.omniopt.config.OmniOptConfig;
 import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.util.IRegistry;
+import net.minecraft.util.RegistrySimple;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,11 +22,12 @@ public class MixinModelBakery {
             return;
         }
         IRegistry registry = cir.getReturnValue();
-        if (registry == null) {
+        if (!(registry instanceof RegistrySimple)) {
             return;
         }
-        for (Object key : registry.getKeys()) {
-            Object val = registry.getObject(key);
+        RegistrySimple simple = (RegistrySimple) registry;
+        for (Object key : simple.getKeys()) {
+            Object val = simple.getObject(key);
             if (val instanceof IBakedModel) {
                 IBakedModel model = (IBakedModel) val;
                 int hash = System.identityHashCode(model);
