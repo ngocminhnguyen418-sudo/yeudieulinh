@@ -1,0 +1,70 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.minecraftforge.net/" }
+        maven { url = "https://repo.spongepowered.org/maven/" }
+    }
+    dependencies {
+        classpath "net.minecraftforge.gradle:ForgeGradle:2.1-SNAPSHOT"
+        classpath "org.spongepowered:mixingradle:0.6-SNAPSHOT"
+    }
+}
+
+apply plugin: "net.minecraftforge.gradle.forge"
+apply plugin: "org.spongepowered.mixin"
+
+version = "1.0.0"
+group = "com.omniopt"
+archivesBaseName = "OmniOpt-1.8.9"
+
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+compileJava.options.encoding = "UTF-8"
+
+minecraft {
+    version = "1.8.9-11.15.1.2318"
+    runDir = "run"
+    mappings = "stable_22"
+    makeObfuscationReflectionHelper = false
+}
+
+repositories {
+    maven { url = "https://repo.spongepowered.org/maven/" }
+}
+
+configurations {
+    embed
+    compile.extendsFrom(embed)
+}
+
+dependencies {
+    embed("org.spongepowered:mixin:0.7.11-SNAPSHOT") {
+        exclude module: "launchwrapper"
+        exclude module: "guava"
+        exclude module: "gson"
+        exclude module: "commons-io"
+    }
+}
+
+mixin {
+    defaultObfuscationEnv notch
+    add sourceSets.main, "mixins.omniopt.refmap.json"
+}
+
+jar {
+    from(configurations.embed.collect { it.isDirectory() ? it : zipTree(it) }) {
+        exclude "LICENSE.txt", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA"
+    }
+    manifest.attributes(
+        "FMLCorePlugin": "com.omniopt.core.OmniOptLoadingPlugin",
+        "FMLCorePluginContainsFMLMod": "true",
+        "ForceLoadAsMod": "true",
+        "MixinConfigs": "mixins.omniopt.json",
+        "TweakClass": "org.spongepowered.asm.launch.MixinTweaker"
+    )
+}
+
+reobf {
+    jar {
+        mappingType = "SEARGE"
+    }
+}

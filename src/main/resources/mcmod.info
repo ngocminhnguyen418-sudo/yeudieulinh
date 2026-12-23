@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "omniopt",
+    "name": "OmniOpt",
+    "description": "Synthesized 1.8.9 optimization mod tuned for low-end PCs and Intel iGPUs.",
+    "version": "1.0.0",
+    "mcversion": "1.8.9",
+    "authorList": ["OmniOpt"],
+    "useDependencyInformation": false
+  }
+]
